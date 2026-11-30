@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Andrew Li · Portfolio</title>
+<meta name="description" content="Projects by Andrew Li, Computer Engineering at UC Santa Barbara: an Arduino basketball game, an ESP32 dining hall occupancy tracker and the UCSB Prerequisite Map.">
+<style>
+  :root {
+    --ink: #1c2330;
+    --muted: #5b6472;
+    --line: #e3e6ea;
+    --accent: #1f5fa8;
+    --bg: #ffffff;
+    --soft: #f5f7f9;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 16px/1.6 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 48px 24px 64px; }
+  header { border-bottom: 1px solid var(--line); padding-bottom: 24px; margin-bottom: 8px; }
+  h1 { font-size: 34px; line-height: 1.2; margin: 0 0 6px; letter-spacing: -0.01em; }
+  .tagline { color: var(--muted); margin: 0 0 14px; font-size: 17px; }
+  .links { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 15px; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  section.project { padding: 36px 0; border-bottom: 1px solid var(--line); }
+  section.project:last-of-type { border-bottom: 0; }
+  .meta { color: var(--muted); font-size: 14px; margin: 0 0 4px; text-transform: uppercase; letter-spacing: 0.05em; }
+  h2 { font-size: 24px; line-height: 1.25; margin: 0 0 12px; }
+  .summary { margin: 0 0 14px; }
+  ul { margin: 0 0 16px; padding-left: 20px; }
+  li { margin: 4px 0; }
+  .note { background: var(--soft); border-left: 3px solid var(--accent); padding: 10px 14px; margin: 0 0 18px; font-size: 15px; }
+  .gallery { display: grid; gap: 14px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .gallery.one { grid-template-columns: 1fr; }
+  figure { margin: 0; }
+  figure img { width: 100%; height: auto; display: block; border-radius: 6px; border: 1px solid var(--line); background: var(--soft); }
+  figure.tall img { max-height: 520px; object-fit: contain; }
+  figcaption { color: var(--muted); font-size: 13.5px; margin-top: 6px; line-height: 1.45; }
+  .proj-links { font-size: 15px; margin: 4px 0 18px; display: flex; flex-wrap: wrap; gap: 6px 18px; }
+  .skills { padding-top: 28px; }
+  .skills h2 { font-size: 20px; }
+  .skills dl { display: grid; grid-template-columns: max-content 1fr; gap: 6px 16px; margin: 0; }
+  .skills dt { font-weight: 600; }
+  .skills dd { margin: 0; }
+  footer { color: var(--muted); font-size: 13px; margin-top: 40px; }
+  @media (max-width: 640px) {
+    .wrap { padding: 32px 18px 48px; }
+    h1 { font-size: 28px; }
+    .gallery { grid-template-columns: 1fr; }
+  }
+  @media print {
+    @page { size: Letter; margin: 0.55in; }
+    body { font-size: 11pt; line-height: 1.45; }
+    .wrap { max-width: none; padding: 0; }
+    h1 { font-size: 24pt; }
+    h2 { font-size: 16pt; }
+    section.project { padding: 12pt 0; break-inside: auto; }
+    figure { break-inside: avoid; }
+    .gallery { gap: 10pt; }
+    figure img { max-height: 3.1in; width: auto; max-width: 100%; margin: 0 auto; }
+    figure.tall img { max-height: 3.1in; }
+    .gallery.one figure img { max-height: 3.3in; }
+    h2 { break-after: avoid; }
+    .skills { break-before: avoid; }
+    a { color: var(--ink); }
+    .proj-links a::after { content: " (" attr(href) ")"; color: var(--muted); font-size: 9.5pt; }
+    footer { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>Andrew Li</h1>
+  <p class="tagline">Computer Engineering, UC Santa Barbara (B.S. expected June 2029). Hardware and embedded projects, plus the software around them.</p>
+  <div class="links">
+    <a href="mailto:reachandrewli@gmail.com">reachandrewli@gmail.com</a>
+    <a href="https://github.com/andrew-hanzhou-li">github.com/andrew-hanzhou-li</a>
+    <a href="https://www.linkedin.com/in/andrew-li-4468163a9/">LinkedIn</a>
+  </div>
+</header>
+
+<section class="project" id="shooter">
+  <p class="meta">ECE 5 · Winter 2026 · Team of three</p>
+  <h2>Swivel &amp; Score: an Arduino basketball game</h2>
+  <p class="summary">A tabletop take on arcade basketball and Skee-Ball, built around an Arduino. A joystick aims a catapult and an ultrasonic sensor keeps score when the ball goes through the hoop.</p>
+  <ul>
+    <li>A joystick-aimed, servo-driven catapult, launched by a DC motor through an L293D H-bridge.</li>
+    <li>The ultrasonic sensor detects baskets using separate trigger and reset distances and an 800 ms cooldown, so one shot isn't counted twice.</li>
+    <li>A second servo moves the hoop between three difficulty levels, and an LCD shows the score. Everything runs on four AA batteries.</li>
+    <li>My part: I wired the full circuit by hand on a breadboard with my two teammates and soldered the battery pack connections.</li>
+  </ul>
+  <p class="note">At the demo the catapult launched the ball only a few inches and the hoop was out of range. The motor wasn't getting enough voltage, and we had never tested the whole build together until that day.</p>
+  <div class="gallery">
+    <figure>
+      <img src="img/shooter-overhead.jpg" alt="Overhead view of the finished game: cardboard enclosure, cup hoop, launcher and ball" loading="lazy">
+      <figcaption>The finished prototype from above: the hoop, the launcher and the ball, with the wiring hidden behind cardboard.</figcaption>
+    </figure>
+    <figure class="tall">
+      <img src="img/shooter-wiring.jpg" alt="Breadboard wiring inside the game: Arduino, motor driver, LCD and AA battery pack" loading="lazy">
+      <figcaption>Inside the enclosure: the main and mini breadboards, the Arduino, the LCD and the AA battery pack.</figcaption>
+    </figure>
+  </div>
+  <div class="gallery one" style="margin-top:14px">
+    <figure>
+      <img src="img/shooter-circuit.png" alt="Circuit diagram: Arduino, ultrasonic sensor, servos, joystick, motor driver, LCD and battery pack" loading="lazy">
+      <figcaption>The team's circuit diagram: Arduino, ultrasonic sensor, launcher subsystem (motor driver, DC motor and servo), goal servo and LCD.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="project" id="tracker">
+  <p class="meta">Personal project · Fall 2026</p>
+  <h2>Dining Hall Occupancy Tracker</h2>
+  <p class="summary">A working prototype that counts door traffic with an IR beam sensor on an ESP32 and shows how full each UCSB dining hall is.</p>
+  <ul>
+    <li>I designed the system and wired the IR beam sensor circuit to the ESP32.</li>
+    <li>I bench-tested it by swinging my arm through the beam, because the wires were too short to walk through it. The firmware ignores beam breaks shorter than 80 ms, so swinging bags and arms aren't counted.</li>
+    <li>I set up the server it reports to, a DigitalOcean Ubuntu machine that accepts each count over HTTPS with API-key authentication and stores it in SQLite.</li>
+    <li>The code was written by Claude Code under my direction. The live site runs on demo data; the sensor isn't installed in a dining hall yet, and getting it there is my next goal.</li>
+  </ul>
+  <div class="proj-links">
+    <a href="https://ucsbdining.duckdns.org">Live site: ucsbdining.duckdns.org</a>
+    <a href="https://github.com/andrew-hanzhou-li/ucsb-dining-tracker">Source on GitHub</a>
+  </div>
+  <!-- ESP32 bench photo goes here when Andrew sends it:
+  <div class="gallery one"><figure><img src="img/tracker-bench.jpg" alt="ESP32 and IR beam sensor wired on the bench"><figcaption>...</figcaption></figure></div>
+  -->
+</section>
+
+<section class="project" id="prereq-map">
+  <p class="meta">Personal project · Fall 2026</p>
+  <h2>UCSB Prerequisite Map</h2>
+  <p class="summary">A public website that lays out every course in 134 UCSB majors and 56 minors in prerequisite order, and shows what each course needs and what it unlocks.</p>
+  <ul>
+    <li>Builds a quarter-by-quarter plan with auto-fill, counts AP and transfer credit, and reads a GOLD transcript in the browser to work out a GPA without uploading anything.</li>
+    <li>Everything comes from the official UCSB General Catalog. The catalog writes prerequisites in plain English, so a parser turns each one into "all of" and "one of" rules. The parser matched 135 of 150 held-out test courses exactly.</li>
+    <li>I designed the site and directed Claude Code, which wrote the code.</li>
+  </ul>
+  <div class="proj-links">
+    <a href="https://ucsbplanner.duckdns.org">Live site: ucsbplanner.duckdns.org</a>
+    <a href="https://github.com/andrew-hanzhou-li/ucsb-prereq-map">Source on GitHub</a>
+  </div>
+  <div class="gallery one">
+    <figure>
+      <img src="img/prereq-map.jpg" alt="The Computer Engineering map with CMPSC 16 selected" loading="lazy">
+      <figcaption>The Computer Engineering (B.S.) map with CMPSC 16 selected: what it needs in red, what it unlocks in blue.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="skills">
+  <h2>Skills</h2>
+  <dl>
+    <dt>Language</dt><dd>C++</dd>
+    <dt>Hardware</dt><dd>ESP32, Arduino, breadboarding, soldering, oscilloscope, multimeter, IR and ultrasonic sensors</dd>
+    <dt>Tools</dt><dd>Git and GitHub, Arduino IDE, VS Code, Claude Code</dd>
+    <dt>Coursework</dt><dd>Data Structures &amp; Algorithms, Object-Oriented Programming (C++), Analog &amp; Digital Circuits</dd>
+  </dl>
+</section>
+
+<footer>Last updated November 2026.</footer>
+</div>
+</body>
+</html>
